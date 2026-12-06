@@ -121,15 +121,15 @@ function drawChart() {
   if (s.length < 2) return;
   let lo = Infinity, hi = -Infinity; for (const [, p] of s) { lo = Math.min(lo, p); hi = Math.max(hi, p); }
   const pad = (hi - lo) * 0.1 || 1, t0 = s[0][0], t1 = s[s.length - 1][0] || t0 + 1;
-  const x = (t) => ((t - t0) / (t1 - t0 || 1)) * (w - 60), y = (p) => h - 10 - ((p - lo + pad) / (hi - lo + 2 * pad)) * (h - 20);
+  const x = (t) => ((t - t0) / (t1 - t0 || 1)) * (w - 84), y = (p) => h - 10 - ((p - lo + pad) / (hi - lo + 2 * pad)) * (h - 20);
   const up = s[s.length - 1][1] >= s[0][1], col = up ? "#16c784" : "#ea3943";
   ctx.beginPath(); s.forEach(([t, p], i) => (i ? ctx.lineTo(x(t), y(p)) : ctx.moveTo(x(t), y(p))));
   ctx.strokeStyle = col; ctx.lineWidth = 1.5; ctx.stroke();
   ctx.lineTo(x(t1), h); ctx.lineTo(0, h); ctx.closePath(); ctx.fillStyle = up ? "rgba(22,199,132,.08)" : "rgba(234,57,67,.08)"; ctx.fill();
   const last = s[s.length - 1][1], d = dec(last);
   ctx.fillStyle = "#8b95a7"; ctx.font = "11px ui-monospace,Menlo,monospace";
-  ctx.fillText(fmt(hi, d), w - 58, 12); ctx.fillText(fmt(lo, d), w - 58, h - 4);
-  ctx.fillStyle = col; ctx.fillText(fmt(last, d), w - 58, y(last) + 4);
+  ctx.fillText(fmt(hi, d), w - 78, 12); ctx.fillText(fmt(lo, d), w - 78, h - 4);
+  ctx.fillStyle = col; ctx.fillText(fmt(last, d), w - 78, y(last) + 4);
 }
 function drawBook() {
   const { bids, asks } = state.book; if (!bids.length) return;
