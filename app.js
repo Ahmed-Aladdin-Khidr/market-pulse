@@ -1,3 +1,4 @@
+import { createConnection } from "./conn.js";
 // Market Pulse: one multiplexed WebSocket, state updated on every message,
 // DOM painted at most once per animation frame (so bursts never block the UI).
 const SYMBOLS = ["btcusdt", "ethusdt", "solusdt", "bnbusdt", "xrpusdt", "adausdt"];
@@ -15,21 +16,21 @@ const state = {
   msgs: 0, lat: 0, dirty: new Set(),
 };
 
-// ---------- WebSocket with backoff + host fallback ----------
-let ws, hostIx = 0, retry = 0;
+// ---------- WebSocket with backoff + host fallback + stall watchdog (conn.js) ----------
 function streams() {
   return [...SYMBOLS.flatMap((s) => [`${s}@miniTicker`, `${s}@aggTrade`]), `${state.sel}@depth20@100ms`].join("/");
 }
-function connect() {
-  ws = new WebSocket(`${HOSTS[hostIx]}?streams=${streams()}`);
-  ws.onopen = () => { retry = 0; setStatus(true, "live"); };
-  ws.onmessage = (e) => onMsg(JSON.parse(e.data));
-  ws.onclose = () => {
-    setStatus(false, "reconnecting…");
-    hostIx = (hostIx + 1) % HOSTS.length;
-    setTimeout(connect, Math.min(8000, 500 * 2 ** retry++));
-  };
-}
+const conn = createConnection({
+  hosts: HOSTS, url: streams, onMessage: onMsg,
+  onStatus: ({ live, fresh }) => {
+    setStatus(live, live ? "live" : "reconnecting…");
+    document.body.classList.toggle("stale", !live); // old book/tape must not look current
+    // trades were missed while away: start the tape clean; depth20 sends a full
+    // top-20 snapshot every 100ms, so the book refills from the first message
+    if (fresh) { state.tape = []; state.book = { bids: [], asks: [] }; $("book").innerHTML = ""; $("tape").innerHTML = ""; }
+  },
+});
+setInterval(conn.check, 1000);
 function setStatus(on, txt) { $("dot").classList.toggle("on", on); $("status").textContent = txt; }
 
 function onMsg({ stream, data }) {
@@ -65,9 +66,9 @@ for (const s of SYMBOLS) {
 function select(s) {
   if (s === state.sel) return;
   // swap the depth subscription without reopening the socket
-  ws?.readyState === 1 && ws.send(JSON.stringify({ method: "UNSUBSCRIBE", params: [`${state.sel}@depth20@100ms`], id: 1 }));
+  conn.send({ method: "UNSUBSCRIBE", params: [`${state.sel}@depth20@100ms`], id: 1 });
   state.sel = s; state.tape = []; state.book = { bids: [], asks: [] };
-  ws?.readyState === 1 && ws.send(JSON.stringify({ method: "SUBSCRIBE", params: [`${s}@depth20@100ms`], id: 2 }));
+  conn.send({ method: "SUBSCRIBE", params: [`${s}@depth20@100ms`], id: 2 });
   SYMBOLS.forEach((x) => state.dirty.add(x));
 }
 
@@ -157,4 +158,4 @@ setInterval(() => {
   $("lat").textContent = state.lat ? `${state.lat} ms` : "–"; state.msgs = 0; frames = 0;
 }, 1000);
 
-connect(); requestAnimationFrame(draw);
+conn.open(); requestAnimationFrame(draw);
