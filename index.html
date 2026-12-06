@@ -1,7 +1,26 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Market Pulse — live market data demo</title>
-<meta name="description" content="Live market dashboard: WebSocket price streams, order book, trade tape and a paper-trading ticket, rendered at 60 fps.">
+<title>Market Pulse: Live Market Data Dashboard | Ahmed Aladdin</title>
+<meta name="description" content="Live market dashboard in JavaScript: real-time prices, order book, trade tape and a practice buy/sell ticket. 100+ WebSocket updates a second at 60 fps.">
+<link rel="canonical" href="https://markets.aladdinpop.com/">
+<meta name="author" content="Ahmed Aladdin">
+<meta name="theme-color" content="#0b0f17">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ahmed Aladdin">
+<meta property="og:url" content="https://markets.aladdinpop.com/">
+<meta property="og:title" content="Market Pulse: Live Market Data Dashboard">
+<meta property="og:description" content="Real-time prices, order book and trades, second by second. 100+ WebSocket updates a second at 60 fps.">
+<meta property="og:image" content="https://markets.aladdinpop.com/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Market Pulse dashboard with live prices, price chart, order book and trade tape">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Market Pulse: Live Market Data Dashboard">
+<meta name="twitter:description" content="Real-time prices, order book and trades, second by second. 100+ WebSocket updates a second at 60 fps.">
+<meta name="twitter:image" content="https://markets.aladdinpop.com/og.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0f17'/%3E%3Cpath d='M4 22l7-7 5 5 12-12' stroke='%2316c784' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Market Pulse","url":"https://markets.aladdinpop.com/","applicationCategory":"FinanceApplication","operatingSystem":"Any (web browser)","description":"Live market dashboard: real-time prices, order book, trade tape and a practice buy/sell ticket.","image":"https://markets.aladdinpop.com/og.jpg","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Ahmed Aladdin","url":"https://aladdinpop.com/"},"isPartOf":{"@type":"WebSite","url":"https://aladdinpop.com/"}}</script>
 <style>
 :root{--bg:#0b0f17;--panel:#121826;--line:#1f2937;--text:#e5e7eb;--muted:#8b95a7;--up:#16c784;--down:#ea3943;--accent:#60a5fa}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
@@ -26,7 +45,7 @@ form{display:grid;gap:8px}label{font-size:12px;color:var(--muted)}input,select{w
 .note{color:var(--muted);font-size:12px;padding:0 16px 16px}a{color:var(--accent)}
 @media(max-width:900px){main{grid-template-columns:1fr}}
 </style></head><body>
-<header><h1>Market <span>Pulse</span></h1>
+<header><h1>Market <span>Pulse</span><span style="position:absolute;left:-9999px"> — live market data dashboard</span></h1>
 <div class="stats"><span><i class="dot" id="dot"></i><span id="status">connecting…</span></span><span>msgs/s <b id="mps">0</b></span><span>latency <b id="lat">–</b></span><span>fps <b id="fps">–</b></span></div></header>
 <section class="tickers" id="tickers" aria-label="Live prices"></section>
 <main>
@@ -38,5 +57,5 @@ form{display:grid;gap:8px}label{font-size:12px;color:var(--muted)}input,select{w
 <div>Position <b id="pos">0</b> · P&amp;L <b id="pnl">0.00</b></div><div id="orders"></div></div>
 <div class="card" style="grid-column:1/-1"><h2>Trade tape</h2><table id="tape" class="tape"></table></div>
 </main>
-<p class="note">Demo with public market data (Binance public streams, crypto pairs trade 24/7). Paper trading only: no real orders, no accounts. Source: <a href="https://github.com/Ahmed-Aladdin-Khidr/market-pulse">GitHub</a>.</p>
+<p class="note">Demo with public market data (Binance public streams, crypto pairs trade 24/7). Paper trading only: no real orders, no accounts. Source: <a href="https://github.com/Ahmed-Aladdin-Khidr/market-pulse">GitHub</a> · <a href="https://aladdinpop.com/projects/market-pulse/">How it works</a> · Built by <a href="https://aladdinpop.com/">Ahmed Aladdin</a>.</p>
 <script src="app.js"></script></body></html>

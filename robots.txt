@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://markets.aladdinpop.com/sitemap.xml
