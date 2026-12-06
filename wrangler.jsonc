@@ -1,0 +1,6 @@
+{
+  "name": "market-pulse",
+  "compatibility_date": "2026-11-01",
+  "assets": { "directory": "." },
+  "routes": [{ "pattern": "markets.aladdinpop.com", "custom_domain": true }]
+}

@@ -2,7 +2,7 @@
 
 Live market dashboard in plain JavaScript: real-time prices for 6 pairs, a 5-minute price chart, a 20-level order book, a trade tape and a paper-trading ticket.
 
-**Live:** https://ahmed-aladdin-khidr.github.io/market-pulse/
+**Live:** https://markets.aladdinpop.com
 
 ## How it stays fast
 - One multiplexed WebSocket for ~13 streams (tickers, trades, order book), not one socket per symbol.
