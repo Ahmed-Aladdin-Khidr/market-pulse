@@ -2,3 +2,6 @@
 wrangler.jsonc
 README.md
 .wrangler
+package.json
+test
+node_modules
